@@ -136,6 +136,14 @@ section{padding-block:96px;border-bottom:1px solid var(--line)}
 .bars i s{display:block;height:100%;border-radius:3px;background:var(--mute)}
 .bars li:first-child i s{background:var(--ink)}
 .bars b{font:400 13px "Geist Mono",monospace;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.hrs{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;align-items:end;height:160px;margin-top:24px;border-bottom:1px solid var(--line2)}
+.hrs i{display:block;background:var(--mute);border-radius:3px 3px 0 0;min-height:2px}
+.hrs i.pk{background:var(--acc)}
+.hx{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:8px}
+.wk{list-style:none;margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center}
+.wk b{display:block;font:500 17px/1 "Geist Mono",monospace;font-variant-numeric:tabular-nums}
+.wk span{display:block;color:var(--mute);font-size:12px;margin-top:6px}
+.wk li.top b{color:var(--ink)}.wk li:not(.top) b{color:var(--sec)}
 .lc .figs{border-bottom:0;padding-bottom:0;margin-top:20px}
 .lc p{color:var(--sec);font-size:15px;margin-top:16px}
 .badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--sec);border:1px solid var(--line2);border-radius:6px;padding:6px 10px}
@@ -289,9 +297,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="sh"><h2>Code activity</h2><p>Counted from my public GitHub repositories and my LeetCode profile in December 2026.</p></div>
   <div class="act">
    <div class="panel">
-    <h3>Where the commits went</h3>
-    <p class="sub">Commits per repo, last 12 months</p>
-    <ul class="bars" id="repobars"></ul>
+    <h3>I commit late morning and late at night</h3>
+    <p class="sub">Commits by hour of day, last 12 months, my local time</p>
+    <div class="hrs" id="hrs" role="img" aria-label="Bar chart of commits by hour: peaks at 11 am with 55 commits and at 9 to 10 pm with 43 and 38"></div>
+    <div class="hx mono"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>11 pm</span></div>
+    <ul class="wk" id="wk"></ul>
    </div>
    <div class="panel lc">
     <h3>LeetCode</h3>
@@ -349,8 +359,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 {
 const S=[['Languages',['TypeScript','JavaScript (ES6+)','C++','SQL']],['Frontend and mobile',['React.js','Next.js','React Native (Expo)','Tailwind CSS','HTML5','CSS3']],['Backend',['Node.js','Express.js','REST APIs','Firebase Auth','Firestore']],['Databases',['Firestore','MongoDB','PostgreSQL']],['Tools',['Git','GitHub','Postman','VS Code','Netlify','Render','Razorpay']],['Fundamentals',['DSA','OOP','DBMS','Operating systems','Computer networks','System design']]];
 document.getElementById('sk').innerHTML=S.map(([h,l])=>`<div><dt>${h}</dt><dd>${l.join('<span>/</span>')}</dd></div>`).join('');
-const RB=[['leetcode-solutions',306],['Zappit',227],['rgpv-official-app',53],['itm-notes',46],['rgpv-backend2',15],['zappit-web',14],['rgpv-panel',11]];
-document.getElementById('repobars').innerHTML=RB.map(([n,c])=>`<li><span>${n}</span><i><s style="width:${c/RB[0][1]*100}%"></s></i><b>${c}</b></li>`).join('');
+const HR=[5,6,0,0,1,0,8,5,8,24,33,55,18,12,11,8,19,22,23,13,17,43,38,18],hm=Math.max(...HR);
+document.getElementById('hrs').innerHTML=HR.map((c,h)=>`<i class="${c===hm?'pk':''}" style="height:${c/hm*100}%" title="${c} commits at ${h}:00"></i>`).join('');
+const WK=[['Mon',50],['Tue',59],['Wed',58],['Thu',32],['Fri',42],['Sat',71],['Sun',75]];
+document.getElementById('wk').innerHTML=WK.map(([d,c])=>`<li class="${c>70?'top':''}"><b>${c}</b><span>${d}</span></li>`).join('');
 const cb=document.getElementById('copy');
 cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('dhruvedition@gmail.com');cb.textContent='Copied'}catch(e){cb.textContent='Select and copy'}setTimeout(()=>cb.textContent='Copy',1800)});
 

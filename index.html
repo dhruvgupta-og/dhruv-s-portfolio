@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Gupta</title>
+<meta name="claude:search" content="A personal portfolio website for a full-stack developer and computer science student, with experience, projects, GitHub and LeetCode activity, skills and contact links. The hero is a 3D skyline of a year of GitHub commits, one bar per day, with the longest streak lit in orange; a second 3D scene shows a remote-controlled car delivering a campus food order. Warm dark look with one ember accent, like a developer portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+ --deep:#12110f;--bg:#161513;--card:#1c1a18;--raised:#262421;
+ --line:rgba(239,233,222,.08);--line2:rgba(239,233,222,.14);
+ --ink:#efe9de;--sec:#aaa398;--mute:#8a847a;
+ --acc:#f0703c;
+ --ease:cubic-bezier(.22,1,.36,1);--max:1200px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--line2);text-underline-offset:4px;transition:color .15s var(--ease),text-decoration-color .15s var(--ease)}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-weight:500;margin:0}
+h1{font-size:56px;line-height:1.05;letter-spacing:-.03em;max-width:14ch}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.3}
+p{margin:0}
+.mono,.num{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:max(32px,env(safe-area-inset-left,0px))}
+@media(max-width:700px){.wrap{padding-inline:max(20px,env(safe-area-inset-left,0px))}h1{font-size:40px}h2{font-size:28px}}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(22,21,19,.92);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+nav .logo{font-weight:600;font-size:17px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px}
+nav .links a{color:var(--sec);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px}
+nav .links a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:720px){nav .links a:not(:last-child){display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;font:500 15px/1 "Instrument Sans",sans-serif;text-decoration:none;border:1px solid var(--line2);background:var(--raised);color:var(--ink);cursor:pointer;transition:background .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:#2e2b27}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);color:var(--deep);border-color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.pri:hover{background:#fff}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;min-height:min(calc(100svh - 64px),860px);padding-block:48px}
+.who{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.photo{width:64px;height:64px;border-radius:50%;background:var(--raised);border:1px solid var(--line2);flex:none;object-fit:cover}
+.who b{display:block;font-weight:500}
+.who span{display:block;color:var(--mute);font-size:14px}
+.lede{font-size:19px;line-height:1.55;color:var(--sec);max-width:36rem;margin-top:24px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.sky{position:relative;border-radius:20px;background:var(--deep);border:1px solid var(--line);overflow:hidden}
+.sky .gl{position:relative;height:440px;cursor:grab}
+.sky .gl:active{cursor:grabbing}
+.sky canvas{display:block;width:100%!important;height:100%!important;touch-action:pan-y}
+.skyhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:20px 20px 0}
+.skyhead b{font-weight:500}
+.skyhead span{color:var(--mute);font-size:13px}
+.skyfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.skyfig div{padding:16px 20px;border-left:1px solid var(--line)}
+.skyfig div:first-child{border-left:0}
+.skyfig b{display:block;font:500 28px/1 "Geist Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.skyfig .key b{color:var(--acc)}
+.skyfig span{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+@media(max-width:560px){.skyfig{grid-template-columns:repeat(2,minmax(0,1fr))}.skyfig div:nth-child(3){border-left:0}.skyfig div:nth-child(n+3){border-top:1px solid var(--line)}}
+.tip{position:absolute;left:0;top:0;pointer-events:none;font:400 12px/1.3 "Geist Mono",monospace;color:var(--ink);background:var(--card);border:1px solid var(--line2);padding:6px 8px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s var(--ease)}
+.tag{position:absolute;left:0;top:0;pointer-events:none;font:400 12px/1 "Geist Mono",monospace;color:var(--sec);background:rgba(18,17,15,.85);border:1px solid var(--line2);padding:6px 8px;border-radius:6px;white-space:nowrap}
+.tag.hot{color:var(--ink);border-color:rgba(240,112,60,.6)}
+.hint{position:absolute;right:16px;top:12px;color:var(--mute);font-size:12px}
+.fallback{position:absolute;inset:0;display:none;place-items:center;color:var(--mute);padding:24px;text-align:center}
+.nogl .fallback{display:grid}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:40px}.sky .gl{height:340px}}
+
+section{padding-block:96px;border-bottom:1px solid var(--line)}
+@media(max-width:700px){section{padding-block:64px}}
+.sh{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;margin-bottom:48px}
+.sh p{color:var(--sec);max-width:36rem;font-size:17px}
+@media(max-width:800px){.sh{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:32px}}
+.meta{color:var(--mute);font-size:13px;line-height:20px;margin-top:8px}
+.meta a{color:var(--sec)}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:12px;max-width:64ch}
+.pts li{position:relative;padding-left:20px;color:var(--sec)}
+.pts li::before{content:"";position:absolute;left:0;top:11px;width:8px;border-top:1.5px solid var(--mute)}
+.pts li strong{color:var(--ink);font-weight:500}
+
+.zap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.zap .pts{margin-top:20px}
+.stage{position:relative;border-radius:20px;background:var(--deep);border:1px solid var(--line);overflow:hidden}
+.stage .gl{position:relative;height:520px}
+.ticket{position:absolute;left:16px;bottom:16px;width:264px;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.ticket header{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--mute);margin-bottom:12px}
+.ticket header b{font:500 14px/1 "Instrument Sans",sans-serif;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding-bottom:12px;color:var(--mute);transition:color .2s var(--ease)}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";width:9px;height:9px;margin:6px 0 0 3px;border-radius:50%;border:1.5px solid var(--mute);transition:background .2s var(--ease),border-color .2s var(--ease)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:7px;top:20px;bottom:2px;border-left:1.5px dashed var(--line2)}
+.steps b{display:block;font-weight:500;font-size:14px;line-height:20px}
+.steps span{display:block;font-size:12px;line-height:16px}
+.steps li.done{color:var(--sec)}
+.steps li.done::before{background:var(--sec);border-color:var(--sec)}
+.steps li.now{color:var(--ink)}
+.steps li.now::before{background:var(--acc);border-color:var(--acc)}
+.ticket .note{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.free{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+@media(max-width:960px){.zap,.free{grid-template-columns:minmax(0,1fr);gap:24px}
+ .stage{background:none;border:0;overflow:visible;border-radius:0}
+ .stage .gl{height:72vw;max-height:420px;min-height:280px;border-radius:16px;background:var(--deep);border:1px solid var(--line);overflow:hidden}
+ .ticket{position:static;width:auto;margin-top:12px;box-shadow:none}}
+
+.proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;grid-column:span 6}
+.pc.w7{grid-column:span 7}.pc.w5{grid-column:span 5}.pc.w4{grid-column:span 4}
+.pc .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pc .top a{font-size:14px;color:var(--sec)}
+.pc .stack{font-size:13px;color:var(--mute);margin-top:-8px}
+.pc>p{color:var(--sec)}
+.figs{display:flex;gap:32px;flex-wrap:wrap;padding-block:16px;border-block:1px solid var(--line)}
+.figs b{display:block;font:500 32px/1 "Geist Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.figs span{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+.figs .key b{color:var(--acc)}
+@media(max-width:960px){.pc,.pc.w7,.pc.w5,.pc.w4{grid-column:span 12}}
+
+.act{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.panel h3{font-size:17px}
+.panel .sub{color:var(--mute);font-size:13px;margin-top:4px}
+.bars{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.bars li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:14px;color:var(--sec)}
+.bars i{display:block;height:6px;border-radius:3px;background:var(--raised)}
+.bars i s{display:block;height:100%;border-radius:3px;background:var(--mute)}
+.bars li:first-child i s{background:var(--ink)}
+.bars b{font:400 13px "Geist Mono",monospace;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.lc .figs{border-bottom:0;padding-bottom:0;margin-top:20px}
+.lc p{color:var(--sec);font-size:15px;margin-top:16px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--sec);border:1px solid var(--line2);border-radius:6px;padding:6px 10px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+@media(max-width:860px){.act{grid-template-columns:minmax(0,1fr)}.bars li{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}}
+
+.sk{display:grid;margin:0}
+.sk div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;padding-block:16px;border-top:1px solid var(--line)}
+.sk div:last-child{border-bottom:1px solid var(--line)}
+.sk dt{color:var(--mute);font-size:15px}
+.sk dd{margin:0}
+.sk dd span{color:var(--mute);padding-inline:8px}
+@media(max-width:600px){.sk div{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+.camp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.camp>div{border-top:1px solid var(--line2);padding-top:20px}
+.camp h3{font-size:17px}
+.camp p{color:var(--sec);margin-top:8px;font-size:15px}
+.camp .figs{border:0;padding-block:16px 0}
+@media(max-width:860px){.camp{grid-template-columns:minmax(0,1fr);gap:32px}}
+
+.contact{border-bottom:0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:end}
+.mail{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.mail a{font-size:24px;text-decoration:none;border-bottom:1px solid var(--line2);overflow-wrap:anywhere}
+.mail a:hover{border-color:var(--ink)}
+.out{list-style:none;margin:0;padding:0}
+.out li{border-top:1px solid var(--line)}
+.out li:last-child{border-bottom:1px solid var(--line)}
+.out a{display:flex;justify-content:space-between;align-items:center;gap:16px;height:56px;text-decoration:none;color:var(--sec)}
+.out a:hover{color:var(--ink)}
+.out a span{color:var(--mute);font-size:13px}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr);gap:32px}}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+
+@media(prefers-reduced-motion:no-preference){
+ .rise{animation:rise .45s var(--ease) both}
+ .rise:nth-child(2){animation-delay:.05s}.rise:nth-child(3){animation-delay:.1s}.rise:nth-child(4){animation-delay:.15s}
+ @keyframes rise{from{opacity:0;transform:translateY(8px)}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top">Dhruv Gupta</a>
+ <div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#code">Code</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="who rise"><div class="photo" id="photo"></div><div><b>Dhruv Gupta</b><span>B.Tech CSE, ITM Gwalior · Gwalior, India</span></div></div>
+   <h1 class="rise">Full-stack developer building apps for campuses and cafes</h1>
+   <p class="lede rise">I ship React, Next.js and Firebase products that students actually use, from an exam-prep site serving 2,000+ RGPV students to Zappit, a campus delivery startup I co-founded. On the side I solve DSA problems in C++.</p>
+   <div class="acts rise">
+    <a class="btn pri" href="#projects">See projects</a>
+    <a class="btn" href="https://github.com/dhruvgupta-og"><svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+   </div>
+  </div>
+  <div class="sky rise">
+   <div class="skyhead"><b>A year of commits</b><span>13 Dec 2025 – 12 Dec 2026, my public GitHub repos</span></div>
+   <div class="gl" id="skygl">
+    <div class="fallback">The 3D commit skyline needs WebGL, which this browser has turned off</div>
+    <span class="hint">Drag to turn</span>
+    <div class="tag hot" id="t-streak">35-day streak</div>
+    <div class="tag" id="t-start">Dec 2025</div>
+    <div class="tag" id="t-end">Dec 2026</div>
+    <div class="tip" id="tip"></div>
+   </div>
+   <div class="skyfig">
+    <div><b>737</b><span>commits</span></div>
+    <div><b>130</b><span>active days</span></div>
+    <div class="key"><b>35</b><span>longest streak, days</span></div>
+    <div><b>28</b><span>busiest day, 10 Sep</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section id="work">
+ <div class="wrap">
+  <div class="sh"><h2>Experience</h2><p>Zappit takes most of my time as it gets ready for its campus launch. I take freelance web builds alongside it.</p></div>
+  <div class="zap">
+   <div>
+    <h3>Zappit</h3>
+    <p class="meta">Co-founder and lead engineer · Apr 2026 – present · pre-launch · <a href="https://zappit.shop">zappit.shop</a></p>
+    <ul class="pts">
+     <li>Campus food delivery where <strong>RC cars carry orders</strong> from on-campus cafes and stores to students, with no delivery staff</li>
+     <li>Designed the architecture: <strong>customer and store apps plus an admin panel on one Firebase backend</strong>, with role-based authentication, a Firestore data model and an order lifecycle from checkout to RC-car delivery</li>
+     <li>Real-time order sync with Firestore listeners, so stores see new orders as they are placed, and Razorpay for online payments</li>
+     <li>Built the React web app (menus, cart, checkout) and moved delivery from human riders to RC cars, reworking the order flow ahead of launch</li>
+     <li>Also built the Next.js marketing site that drives Android app downloads</li>
+    </ul>
+    <p class="meta">227 commits in the Zappit repo this year</p>
+   </div>
+   <div class="stage">
+    <div class="gl" id="zapgl">
+     <div class="fallback">The 3D campus needs WebGL, which this browser has turned off</div>
+     <div class="tag" id="t-cafe">cafe</div>
+     <div class="tag" id="t-store">store</div>
+     <div class="tag" id="t-hostel">students</div>
+    </div>
+    <div class="ticket">
+     <header><b>Zappit order</b><span class="mono">demo</span></header>
+     <ol class="steps" id="steps">
+      <li><div><b>Checked out</b><span>React web app, menu and cart</span></div></li>
+      <li><div><b>Paid</b><span>Razorpay gateway</span></div></li>
+      <li><div><b>Cafe sees it</b><span>Firestore listener, no refresh</span></div></li>
+      <li><div><b>On the RC car</b><span>No delivery rider</span></div></li>
+      <li><div><b>Delivered</b><span>Student picks it up</span></div></li>
+     </ol>
+     <p class="note">The order lifecycle I designed, played as a demo</p>
+    </div>
+   </div>
+  </div>
+  <div class="free">
+   <div><h3>Freelance web developer</h3><p class="meta">Shopify and custom websites · part-time</p></div>
+   <ul class="pts"><li>Delivered <strong class="num">10+</strong> websites and Shopify stores for e-commerce clients, owning requirements, build, deployment and handover</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="wrap">
+  <div class="sh"><h2>Projects</h2><p>Two tools for students, both on React and Firebase, both in use by people I study with.</p></div>
+  <div class="proj">
+   <article class="pc w7">
+    <div class="top"><h3>RGPV Resources</h3><a href="https://rgpvpaper.in">rgpvpaper.in</a></div>
+    <p class="stack mono">React · Firebase Auth · Firestore · Expo app</p>
+    <div class="figs"><div class="key"><b>2,000+</b><span>students served</span></div><div><b>200+</b><span>documents hosted</span></div></div>
+    <ul class="pts">
+     <li>Exam-prep platform with semester-wise notes and previous-year papers for RGPV engineering students</li>
+     <li>Role-based Firebase Authentication: admins publish and manage content, students read</li>
+     <li>Firestore schema by semester and subject, with an admin upload workflow, plus a React Native (Expo) app and a separate admin panel</li>
+    </ul>
+   </article>
+   <article class="pc w5">
+    <div class="top"><h3>Codexa</h3><a href="https://github.com/dhruvgupta-og/codexa">GitHub</a></div>
+    <p class="stack mono">React · Firebase · Firestore</p>
+    <div class="figs"><div><b>100+</b><span>students using it</span></div></div>
+    <ul class="pts"><li>Placement-prep tracker: log DSA practice, set goals and follow progress analytics on a dashboard</li></ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="code">
+ <div class="wrap">
+  <div class="sh"><h2>Code activity</h2><p>Counted from my public GitHub repositories and my LeetCode profile in December 2026.</p></div>
+  <div class="act">
+   <div class="panel">
+    <h3>Where the commits went</h3>
+    <p class="sub">Commits per repo, last 12 months</p>
+    <ul class="bars" id="repobars"></ul>
+   </div>
+   <div class="panel lc">
+    <h3>LeetCode</h3>
+    <p class="sub"><a href="https://leetcode.com/u/dhruvhereyo">dhruvhereyo</a> · solving in C++</p>
+    <div class="figs"><div class="key"><b>174</b><span>problems solved</span></div><div><b>41</b><span>GitHub repos</span></div></div>
+    <span class="badge">50 Days Badge 2026</span>
+    <p>Currently learning system design, cloud and AI/ML, and open to collaborations and open-source work.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="wrap">
+  <div class="sh"><h2>Skills</h2><p>What I reach for, roughly in the order I use it.</p></div>
+  <dl class="sk" id="sk"></dl>
+ </div>
+</section>
+
+<section id="campus">
+ <div class="wrap">
+  <div class="sh"><h2>On campus</h2><p>Community work and study.</p></div>
+  <div class="camp">
+   <div>
+    <h3>Backend lead, GDG on Campus ITM Gwalior</h3>
+    <p>Built the GDG website for campus students and organised workshops</p>
+    <div class="figs"><div><b>10+</b><span>workshops</span></div><div><b>1,000+</b><span>students reached</span></div></div>
+   </div>
+   <div>
+    <h3>ITM Gwalior</h3>
+    <p>B.Tech in Computer Science and Engineering, 2024 – 2028, CGPA 6.50 / 10. Coursework in DSA, OOP, DBMS, operating systems and computer networks.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Get in touch</h2>
+   <p class="lede" style="margin-top:12px">Open to internships, freelance builds and open-source collaborations</p>
+   <div class="mail"><a href="mailto:dhruvedition@gmail.com">dhruvedition@gmail.com</a><button class="btn" id="copy" type="button">Copy</button></div>
+  </div>
+  <ul class="out">
+   <li><a href="https://github.com/dhruvgupta-og">GitHub <span class="mono">dhruvgupta-og</span></a></li>
+   <li><a href="https://linkedin.com/in/dhruv-hereyo0">LinkedIn <span class="mono">dhruv-hereyo0</span></a></li>
+   <li><a href="https://leetcode.com/u/dhruvhereyo">LeetCode <span class="mono">dhruvhereyo</span></a></li>
+  </ul>
+ </div>
+</section>
+<footer><div class="wrap"><span>Dhruv Gupta</span><span>Data from public GitHub and LeetCode, December 2026</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const S=[['Languages',['TypeScript','JavaScript (ES6+)','C++','SQL']],['Frontend and mobile',['React.js','Next.js','React Native (Expo)','Tailwind CSS','HTML5','CSS3']],['Backend',['Node.js','Express.js','REST APIs','Firebase Auth','Firestore']],['Databases',['Firestore','MongoDB','PostgreSQL']],['Tools',['Git','GitHub','Postman','VS Code','Netlify','Render','Razorpay']],['Fundamentals',['DSA','OOP','DBMS','Operating systems','Computer networks','System design']]];
+document.getElementById('sk').innerHTML=S.map(([h,l])=>`<div><dt>${h}</dt><dd>${l.join('<span>/</span>')}</dd></div>`).join('');
+const RB=[['leetcode-solutions',306],['Zappit',227],['rgpv-official-app',53],['itm-notes',46],['rgpv-backend2',15],['zappit-web',14],['rgpv-panel',11]];
+document.getElementById('repobars').innerHTML=RB.map(([n,c])=>`<li><span>${n}</span><i><s style="width:${c/RB[0][1]*100}%"></s></i><b>${c}</b></li>`).join('');
+const cb=document.getElementById('copy');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('dhruvedition@gmail.com');cb.textContent='Copied'}catch(e){cb.textContent='Select and copy'}setTimeout(()=>cb.textContent='Copy',1800)});
+
+const CAL=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,7,2,10,0,0,14,12,0,0,0,0,0,0,4,23,0,0,0,0,0,0,0,6,3,2,6,0,1,0,0,0,0,0,0,3,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,10,4,0,0,0,0,5,0,0,10,1,5,1,0,1,0,0,0,0,1,2,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,2,0,5,6,3,0,0,6,16,12,13,11,2,7,4,2,0,0,1,1,0,0,0,0,0,0,4,0,0,1,2,0,0,7,3,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,16,10,7,3,9,0,1,13,15,28,7,0,0,2,3,0,0,0,0,2,0,5,0,0,2,2,15,2,3,4,21,17,14,23,8,13,10,2,6,7,8,12,4,8,7,8,3,3,7,2,2,2,6,3,4,3,2,2,2,0,8,5,8,2,5,0,2,15,0,2,4,5,2,6,2,2,2,2,2,0,2,0,2,2,2,0,0,0,0,0,0,2,2,0,0,2,2,0,0,1,2,0,8];
+const STREAK=[286,320],START=Date.UTC(2025,11,13),PAD=6;
+const fmt=i=>new Date(START+i*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+
+let glOK=false;
+try{glOK=!!window.THREE&&!!document.createElement('canvas').getContext('webgl')}catch(e){}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const small=matchMedia('(max-width:960px)').matches||matchMedia('(pointer:coarse)').matches;
+const stepEls=[...document.querySelectorAll('#steps li')];
+const setStep=n=>stepEls.forEach((el,i)=>{el.className=i<n?'done':i===n?'now':''});
+const mkR=(host,shadow)=>{const R=new THREE.WebGLRenderer({antialias:!small,alpha:true,powerPreference:'low-power'});R.setPixelRatio(Math.min(devicePixelRatio,small?1.25:1.75));R.shadowMap.enabled=shadow&&!small;R.shadowMap.type=THREE.PCFSoftShadowMap;host.prepend(R.domElement);return R};
+const proj=(cam,p,el,W,H,v)=>{v.copy(p).project(cam);const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;el.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;el.style.opacity=v.z<1&&x>24&&x<W-24&&y>24&&y<H?1:0};
+
+/* commit skyline */
+const skyHost=document.getElementById('skygl');
+if(!glOK){skyHost.classList.add('nogl');skyHost.querySelectorAll('.tag,.hint').forEach(t=>t.style.display='none')}
+else{
+ const T=THREE,R=mkR(skyHost,true);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','3D bar chart of daily GitHub commits over the past year, with a 35-day streak from late September to late October highlighted');
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,400);
+ sc.add(new T.HemisphereLight(0xffe9d4,0x15130f,.75));
+ const sun=new T.DirectionalLight(0xffd2aa,1.0);sun.position.set(-20,40,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-32,right:32,top:12,bottom:-12,far:120});sc.add(sun);
+ const fl=new T.DirectionalLight(0x9aa6c4,.3);fl.position.set(25,10,-20);sc.add(fl);
+ const COLS=Math.ceil((CAL.length+PAD)/7);
+ const base=new T.Mesh(new T.BoxGeometry(COLS+1.2,.4,8.2),new T.MeshStandardMaterial({color:0x1f1d1a,roughness:.9}));base.position.y=-.2;base.receiveShadow=true;sc.add(base);
+ const n=CAL.length,geo=new T.BoxGeometry(.78,1,.78);geo.translate(0,.5,0);
+ const inst=new T.InstancedMesh(geo,new T.MeshStandardMaterial({roughness:.7,metalness:.02,flatShading:true}),n);inst.castShadow=inst.receiveShadow=true;
+ const ramp=[0x2a2723,0x6b6358,0x958a7a,0xc4b8a4,0xefe9de],hot=new T.Color(0xf0703c),c=new T.Color();
+ const H=CAL.map(v=>v?.4+Math.sqrt(v)*1.45:.06),pos=[];
+ for(let i=0;i<n;i++){const k=i+PAD;pos.push([Math.floor(k/7)-(COLS-1)/2,k%7-3]);
+  const v=CAL[i];c.setHex(v===0?ramp[0]:v<3?ramp[1]:v<7?ramp[2]:v<14?ramp[3]:ramp[4]);if(i>=STREAK[0]&&i<=STREAK[1]&&v)c.copy(hot);inst.setColorAt(i,c)}
+ sc.add(inst);
+ const dm=new T.Object3D();
+ const setH=t=>{for(let i=0;i<n;i++){const e=Math.min(1,Math.max(0,(t-i/n*.5)/.5)),k=1-(1-e)**3;dm.position.set(pos[i][0],0,pos[i][1]);dm.scale.set(1,Math.max(.001,H[i]*k),1);dm.updateMatrix();inst.setMatrixAt(i,dm.matrix)}inst.instanceMatrix.needsUpdate=true};
+ const tags={s:document.getElementById('t-streak'),a:document.getElementById('t-start'),b:document.getElementById('t-end')},tip=document.getElementById('tip');
+ const mid=Math.round((STREAK[0]+STREAK[1])/2),aS=new T.Vector3(pos[mid][0],Math.max(...H.slice(STREAK[0],STREAK[1]+1))+.8,pos[mid][1]);
+ const aA=new T.Vector3(pos[0][0]-.6,.6,4),aB=new T.Vector3(pos[n-1][0]+.4,.6,4),v=new T.Vector3();
+ let W=1,Ht=1,yaw=-.38,dist=48,el=.5;
+ const hx=(COLS+1.2)/2,corners=[];for(const x of[-hx,hx])for(const y of[0,8])for(const z of[-4.1,4.1])corners.push(new T.Vector3(x,y,z));
+ const setCam=d=>{const rr=Math.cos(el)*d;cam.position.set(Math.sin(yaw)*rr,Math.sin(el)*d,Math.cos(yaw)*rr);cam.lookAt(0,1.2,0);cam.updateMatrixWorld()};
+ const fits=d=>{setCam(d);return corners.every(p=>{v.copy(p).project(cam);return Math.abs(v.x)<.94&&Math.abs(v.y)<.9})};
+ const place=()=>{let lo=10,hi=220;for(let k=0;k<22;k++){const m=(lo+hi)/2;fits(m)?hi=m:lo=m}dist=hi;setCam(dist);proj(cam,aS,tags.s,W,Ht,v);proj(cam,aA,tags.a,W,Ht,v);proj(cam,aB,tags.b,W,Ht,v)};
+ const render=()=>{place();R.render(sc,cam)};
+ const size=()=>{W=skyHost.clientWidth;Ht=skyHost.clientHeight;R.setSize(W,Ht,false);cam.aspect=W/Ht;const a=W/Ht;yaw=a>1.25?-.38:-.9;cam.fov=a>1?28:32;cam.updateProjectionMatrix();render()};
+ const ro=new ResizeObserver(size);ro.observe(skyHost);
+ if(still){setH(1);size()}
+ else{setH(0);size();let t0=0;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!t0){t0=performance.now();const grow=now=>{const t=Math.min(1,(now-t0)/1400);setH(t*1);render();if(t<1)requestAnimationFrame(grow)};requestAnimationFrame(grow)}});io.observe(skyHost)}
+ let drag=null;
+ R.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,el};R.domElement.setPointerCapture(e.pointerId)});
+ R.domElement.addEventListener('pointerup',()=>drag=null);
+ const ray=new T.Raycaster(),m=new T.Vector2();
+ R.domElement.addEventListener('pointermove',e=>{
+  const r=R.domElement.getBoundingClientRect();
+  if(drag){yaw=drag.yaw-(e.clientX-drag.x)*.006;el=Math.min(1.2,Math.max(.25,drag.el+(e.clientY-drag.y)*.004));tip.style.opacity=0;render();return}
+  if(e.pointerType!=='mouse')return;
+  m.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(m,cam);
+  const h=ray.intersectObject(inst)[0];
+  if(h&&h.instanceId!=null){const i=h.instanceId,cnt=CAL[i];tip.textContent=`${cnt||'No'} commit${cnt===1?'':'s'} · ${fmt(i)}`;tip.style.transform=`translate(${e.clientX-r.left+12}px,${e.clientY-r.top-36}px)`;tip.style.opacity=1}else tip.style.opacity=0});
+ R.domElement.addEventListener('pointerleave',()=>tip.style.opacity=0);
+}
+
+/* Zappit order scene */
+const zh=document.getElementById('zapgl');
+const ztags={cafe:document.getElementById('t-cafe'),store:document.getElementById('t-store'),hostel:document.getElementById('t-hostel')};
+if(!glOK){zh.classList.add('nogl');Object.values(ztags).forEach(t=>t.style.display='none');setStep(3)}
+else{
+ const T=THREE,R=mkR(zh,true);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','3D campus block: an RC car carries an order from a cafe to student housing');
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,200);
+ const M=c=>new T.MeshStandardMaterial({color:c,roughness:.8,metalness:.04,flatShading:true});
+ const box=(w,h,d,c,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;sc.add(m);return m};
+ sc.add(new T.HemisphereLight(0xffe2c4,0x17140f,.7));
+ const sun=new T.DirectionalLight(0xffc89a,1.15);sun.position.set(-10,9,-4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});sc.add(sun);
+ const fill=new T.DirectionalLight(0x9aa6c4,.35);fill.position.set(8,6,8);sc.add(fill);
+ box(14,.6,14,0x1f1d1a,0,-.3,0);
+ const path=new T.CatmullRomCurve3([[-4.6,-4.2],[0,-5],[4.6,-4.2],[5,0],[4.2,4.4],[0,4.6],[-4.4,4.2],[-5,0]].map(([x,z])=>new T.Vector3(x,.03,z)),true,'catmullrom',.5);
+ const N=200,rp=path.getSpacedPoints(N),rv=[],ri=[];
+ for(let i=0;i<=N;i++){const p=rp[i%N],t=path.getTangentAt((i%N)/N),q=new T.Vector3(-t.z,0,t.x).multiplyScalar(.55);rv.push(p.x+q.x,.02,p.z+q.z,p.x-q.x,.02,p.z-q.z);if(i<N)ri.push(2*i,2*i+1,2*i+2,2*i+1,2*i+3,2*i+2)}
+ const rg=new T.BufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute(rv,3));rg.setIndex(ri);rg.computeVertexNormals();
+ const road=new T.Mesh(rg,new T.MeshStandardMaterial({color:0x2e2a25,roughness:.95,side:T.DoubleSide}));road.receiveShadow=true;sc.add(road);
+ box(.5,.02,1.2,0x2e2a25,-2,.01,-3.5);box(.5,.02,1.3,0x2e2a25,.4,.01,3.7);
+ const ql=new T.Line(new T.BufferGeometry().setFromPoints(path.getSpacedPoints(N).map(p=>p.clone().setY(.04))),new T.LineDashedMaterial({color:0x5a534a,dashSize:.2,gapSize:.2}));ql.computeLineDistances();sc.add(ql);
+ const lit=0xffd59c;
+ const win=(b,w,h,d,rows)=>{for(let r=0;r<rows;r++){const s=new T.Mesh(new T.BoxGeometry(w*.8,.12,d+.02),new T.MeshBasicMaterial({color:lit}));s.position.set(0,-h/2+.5+r*.55,0);b.add(s)}};
+ box(2.2,1.2,1.6,0xd8cfbf,-2,.6,-2.2);const awn=box(2.4,.1,.7,0xb85a32,-2,1.02,-3.15);awn.rotation.x=-.35;
+ const door=new T.Mesh(new T.BoxGeometry(.6,.7,.04),new T.MeshBasicMaterial({color:lit}));door.position.set(-2,.35,-3.02);sc.add(door);
+ const store=box(1.6,1.6,1.6,0xa69c8b,2.2,.8,-2);box(1.7,.16,1.7,0x3b3631,2.2,1.66,-2);win(store,1.6,1.6,1.6,2);
+ const hostel=box(3,2.6,1.4,0xd8cfbf,.4,1.3,2.1);win(hostel,3,2.6,1.4,4);box(3.1,.14,1.5,0x3b3631,.4,2.67,2.1);
+ box(1.4,3.2,1.4,0x2b2824,-5.9,1.6,-5.9);box(2,1.4,1.2,0x2b2824,5.8,.7,-6);box(1.2,2.2,2,0x2b2824,6.1,1.1,5.6);
+ const tree=(x,z,s=1)=>{const g=new T.Group(),tr=new T.Mesh(new T.CylinderGeometry(.06,.08,.4,6),M(0x5e4634)),lf=new T.Mesh(new T.IcosahedronGeometry(.42,0),M(0x6e8a66));tr.position.y=.2;lf.position.y=.7;lf.castShadow=tr.castShadow=true;g.add(tr,lf);g.position.set(x,0,z);g.scale.setScalar(s);sc.add(g)};
+ [[-3.4,.4],[-1.6,.6,.8],[2.8,.6,.9],[-6,2,1.1],[-6.2,5.6],[6,-2.6,.9],[2.6,6.2,.8],[-2.8,6.2],[3.6,-3.2,.7]].forEach(a=>tree(...a));
+ const car=new T.Group();
+ const add=(g,c,x,y,z,b)=>{const m=new T.Mesh(g,b?new T.MeshBasicMaterial({color:c}):M(c));m.position.set(x,y,z);m.castShadow=!b;car.add(m);return m};
+ add(new T.BoxGeometry(.9,.2,.5),0x1c1b1a,0,.2,0);add(new T.BoxGeometry(.6,.12,.46),0x3a3632,-.05,.35,0);
+ const crate=add(new T.BoxGeometry(.42,.32,.36),0xf0703c,-.06,.57,0);add(new T.BoxGeometry(.44,.04,.38),0xffb48f,-.06,.75,0);
+ add(new T.CylinderGeometry(.012,.012,.46,4),0x111111,-.38,.58,.17);add(new T.BoxGeometry(.03,.06,.36),0xfff3d6,.46,.22,0,true);
+ const wheels=[[.3,.26],[.3,-.26],[-.3,.26],[-.3,-.26]].map(([x,z])=>{const w=add(new T.CylinderGeometry(.13,.13,.1,12),0x0d0c0b,x,.13,z);w.rotation.x=Math.PI/2;return w});
+ sc.add(car);
+ const near=(x,z)=>{let b=0,bd=1e9;for(let i=0;i<400;i++){const p=path.getPointAt(i/400),d=(p.x-x)**2+(p.z-z)**2;if(d<bd){bd=d;b=i/400}}return b};
+ const uC=near(-2,-4.2),uH=near(.4,4.4),legLen=((uH-uC)%1+1)%1,backLen=1-legLen;
+ const leg=[];for(let i=0;i<=80;i++)leg.push(path.getPointAt((uC+legLen*i/80)%1).setY(.05));
+ const legLine=new T.Line(new T.BufferGeometry().setFromPoints(leg),new T.LineDashedMaterial({color:0xf0703c,dashSize:.2,gapSize:.14}));legLine.computeLineDistances();sc.add(legLine);
+ const ring=new T.Mesh(new T.RingGeometry(.34,.42,48),new T.MeshBasicMaterial({color:0xf0703c,transparent:true,opacity:0,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(-2,.05,-3.4);sc.add(ring);
+ const anchors={cafe:new T.Vector3(-2,1.6,-2.2),store:new T.Vector3(2.2,2.2,-2),hostel:new T.Vector3(.4,3.2,2.1)},v=new T.Vector3();
+ let W=1,H=1;
+ const size=()=>{W=zh.clientWidth;H=zh.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;const a=W/H;cam.fov=a<1.05?34:27;
+  const d=a<1.05?24:small?25:27,ang=Math.PI*.75,el=.6,rr=Math.cos(el)*d;cam.position.set(Math.sin(ang)*rr,Math.sin(el)*d,Math.cos(ang)*rr);cam.lookAt(0,.2,0);
+  if(a>=1.05&&!small){const o=Math.min(150,W*.22);cam.setViewOffset(W+o,H,0,0,W,H)}else cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  for(const k in anchors)proj(cam,anchors[k],ztags[k],W,H,v)};
+ const DR=legLen*26,BK=backLen*26,P=[1.1,1.1,1.4,DR,2.2,BK],TOT=P.reduce((a,b)=>a+b,0),look=new T.Vector3();
+ const pose=u=>{const p=path.getPointAt(u),tg=path.getTangentAt(u);car.position.set(p.x,0,p.z);look.copy(p).add(tg);look.y=0;car.lookAt(look);car.rotateY(-Math.PI/2)};
+ let last=-1;
+ const draw=s=>{let t=s%TOT,ph=0;while(ph<5&&t>=P[ph]){t-=P[ph];ph++}
+  let u=uC,step=Math.min(ph,4);
+  if(ph===3)u=(uC+legLen*(t/P[3]))%1;else if(ph===4)u=uH;else if(ph===5){u=(uH+backLen*(t/P[5]))%1;step=5}
+  pose(u);crate.visible=ph<5;legLine.visible=ph<=3;if(ph===3||ph===5)wheels.forEach(w=>w.rotation.y=s*14);
+  const rk=ph===2?t/P[2]:1;ring.material.opacity=ph===2?(1-rk)*.9:0;ring.scale.setScalar(1+rk*1.8);
+  if(step!==last){last=step;setStep(step)}R.render(sc,cam)};
+ const ro=new ResizeObserver(()=>{size();draw(still?3.6+DR*.45:0)});ro.observe(zh);size();
+ if(still)draw(3.6+DR*.45);
+ else{let vis=false,raf=0,base=performance.now();
+  const loop=now=>{draw((now-base)/1000);if(vis)raf=requestAnimationFrame(loop)};
+  const go=()=>{cancelAnimationFrame(raf);if(vis)raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting&&!document.hidden;go()}).observe(zh);
+  document.addEventListener('visibilitychange',()=>{vis=!document.hidden&&zh.getBoundingClientRect().top<innerHeight;go()})}
+}
+}
+</script>
+</body>
+</html>
